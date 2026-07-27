@@ -11,6 +11,12 @@ import Header from '../components/Header.astro';
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
 		<title>Onmi</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Spline+Sans:wght@300..700&display=swap"
+			rel="stylesheet"
+		/>
 	</head>
 	<body>
 		<Header/>
@@ -33,5 +39,61 @@ import Header from '../components/Header.astro';
 		overflow-x: hidden;
 		background: black;
 		color: white;
+		font-family: 'Spline Sans', sans-serif;
+	}
+
+	html.lenis,
+	html.lenis body {
+		height: auto;
+	}
+
+	.lenis.lenis-smooth {
+		scroll-behavior: auto !important;
+	}
+
+	.lenis.lenis-smooth [data-lenis-prevent] {
+		overscroll-behavior: contain;
+	}
+
+	.lenis.lenis-stopped {
+		overflow: hidden;
+	}
+
+	.lenis.lenis-smooth iframe {
+		pointer-events: none;
+	}
+
+	/* While Lenis is actively animating a scroll/snap (lenis-scrolling on <html>),
+	   inset each product's container to signal motion; it returns full-bleed
+	   the instant the scroll comes to rest. */
+	html.lenis-scrolling .container {
+		inset: clamp(12px, 3vw, 40px);
+		border-radius: 20px;
 	}
 </style>
+
+<script>
+	import Lenis from 'lenis';
+	import Snap from 'lenis/snap';
+
+	const lenis = new Lenis();
+
+	const snap = new Snap(lenis, { type: 'mandatory', duration: 1 });
+	snap.addElements(Array.from(document.querySelectorAll<HTMLElement>('.panel')), {
+		align: ['start'],
+	});
+
+	// Lenis measures its scroll limit synchronously at construction, before its
+	// own class-toggling relaxes html/body height and before images/video
+	// elements finish settling layout — so the initial limit can read as 0
+	// until a later debounced resize corrects it. Force a resize once the
+	// page is fully loaded so scrollTo/snap work correctly from the start.
+	window.addEventListener('load', () => lenis.resize());
+
+	function raf(time: number) {
+		lenis.raf(time);
+		requestAnimationFrame(raf);
+	}
+
+	requestAnimationFrame(raf);
+</script>
