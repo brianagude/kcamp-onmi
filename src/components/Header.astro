@@ -1,0 +1,47 @@
+---
+import logo from '../assets/logo.png';
+---
+
+<header>
+  <div class="container">
+    <button>Menu</button>
+    <a href="/">
+      <img src={logo.src} alt="Onmi logo" />
+    </a>
+    <a href="https://www.shoponmi.co/">Shop</a>
+  </div>
+</header>
+
+<style>
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 20;
+    padding: 16px 0;
+  }
+
+  .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    width: 100%;
+  }
+
+  img {
+    height: 40px;
+    width: auto;
+  }
+
+  button, a {
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    color: white;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+</style>

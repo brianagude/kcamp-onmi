@@ -1,0 +1,115 @@
+---
+import { Image } from "astro:assets";
+
+const { muxId, bgImage, prodImages, prodTitle, prodURL } = Astro.props;
+const firstImage = prodImages?.[0];
+---
+
+<script>
+  import '@mux/mux-player';
+</script>
+
+<section>
+  <div class="container">
+    {muxId ? (
+      <mux-player
+        playback-id={muxId}
+        metadata-video-title={`${prodTitle} product video teaser`}
+        autoplay
+        muted
+        loop
+        preload
+        fullscreen-element
+      ></mux-player>
+    ) : bgImage && (
+      <Image src={bgImage} alt={`${prodTitle} product background`} class="bg-image" />
+    )}
+    <a href={prodURL} class="product-card">
+      {firstImage && (
+        <Image src={firstImage} alt={`${prodTitle} product image`} height={160} />
+      )}
+      <span>Shop {prodTitle}</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  section {
+    width: 100vw;
+    height: 100svh;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+  }
+
+  mux-player {
+    --play-button: none;
+    --live-button: none;
+    --seek-backward-button: none;
+    --seek-forward-button: none;
+    --captions-button: none;
+    --airplay-button: none;
+    --pip-button: none;
+    --fullscreen-button: none;
+    --cast-button: none;
+    --playback-rate-button: none;
+    --volume-range: none;
+    --time-range: none;
+    --time-display: none;
+    --title-display: none;
+    --duration-display: none;
+
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    --media-object-fit: cover;
+  }
+
+  .bg-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5;
+    object-fit: cover;
+  }
+
+  .product-card {
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    z-index: 10;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    
+    img {
+      border-radius: 10px;
+      transition: all 0.2s ease;
+    }
+    
+    span {
+      text-align: center;
+      color: white;
+      text-decoration:none;
+    }
+
+    &:hover {
+      img {
+        border-radius: 24px;
+      }
+
+      /* span {
+        text-decoration: underline;
+      } */
+    }
+  }
+</style>
