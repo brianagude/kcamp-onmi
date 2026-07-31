@@ -77,7 +77,7 @@ import Header from '../components/Header.astro';
 
 	const lenis = new Lenis();
 
-	const snap = new Snap(lenis, { type: 'mandatory', duration: 1 });
+	const snap = new Snap(lenis, { type: 'proximity', distanceThreshold: '25%', duration: 1 });
 	snap.addElements(Array.from(document.querySelectorAll<HTMLElement>('.panel')), {
 		align: ['start'],
 	});
