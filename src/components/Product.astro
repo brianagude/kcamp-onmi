@@ -25,6 +25,7 @@ const firstImage = prodImages?.[0];
       <Image src={bgImage} alt={`${prodTitle} product background`} class="bg-image" />
     )}
     <a href={prodURL} class="product-card">
+      <div class="overlay"/>
       {firstImage && (
         <Image src={firstImage} alt={`${prodTitle} product image`} height={160} />
       )}
@@ -67,6 +68,7 @@ const firstImage = prodImages?.[0];
     --time-display: none;
     --title-display: none;
     --duration-display: none;
+    --rendition-menu-button: none;
 
     position: absolute;
     inset: 0;
@@ -100,6 +102,27 @@ const firstImage = prodImages?.[0];
     border-radius: 10px;
     transition: all 0.2s ease;
 
+    width: clamp(120px, 80%, 220px);
+    height: auto;
+    aspect-ratio: 3/2;
+
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: black;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    img {
+      object-fit: cover;
+      width: 100%;
+    }
+
     @media (width >= 640px) { 
       bottom: 40px;
       right: 40px;
@@ -108,19 +131,39 @@ const firstImage = prodImages?.[0];
     span {
       text-align: center;
       color: white;
+      font-weight: 500;
+      text-transform: uppercase;
       text-decoration:none;
       position: absolute;
       bottom: -40px;
       left: 50%;
       transform: translateX(-50%);
       transition: all 0.4s ease;
+      width: 100%;
+      z-index: 2;
     }
 
     &:hover {
-      border-radius: 24px;
+      border-radius: 20px;
 
       span {
         bottom: 12px;
+      }
+
+      .overlay {
+        opacity: 70%;
+      }
+
+    }
+
+    /* Smartphones & Tablets */
+    @media (pointer: coarse) and (hover: none) {
+      span {
+        bottom: 12px;
+      }
+
+      .overlay {
+        opacity: 50%;
       }
 
     }

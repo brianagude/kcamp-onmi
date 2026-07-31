@@ -1,5 +1,8 @@
 ---
-import prodImg1 from "../assets/product-1-1.jpg";
+import blackScarf from "../assets/black-scarf.jpg";
+import redScarf from "../assets/product-1-1.jpg";
+import blackScarfBg from "../assets/product-1-4.jpg";
+import blueScarf from "../assets/product-1-5.jpg";
 import Product from "../components/Product.astro";
 import Layout from "../layouts/Layout.astro";
 ---
@@ -7,20 +10,20 @@ import Layout from "../layouts/Layout.astro";
 <Layout>
 	<Product 
 		muxId="6AFl4wsF6kqup8jDusCb2hAIhMngXrSK7003FhyBT01B4" 
-		prodTitle="Scarf"
+		prodTitle="Blue Scarf"
 		prodURL="https://www.google.com"
-		prodImages={[prodImg1]}
+		prodImages={[blueScarf]}
 	/>
 	<Product 
-		muxId="6AFl4wsF6kqup8jDusCb2hAIhMngXrSK7003FhyBT01B4" 
-		prodTitle="Scarf"
+		muxId="o7QXk17elciYyYO1p302EqTp3lLib025xtzfimLEDiN5c" 
+		prodTitle="Red Scarf"
 		prodURL="https://www.google.com"
-		prodImages={[prodImg1]}
+		prodImages={[redScarf]}
 	/>
 	<Product 
-		muxId="6AFl4wsF6kqup8jDusCb2hAIhMngXrSK7003FhyBT01B4" 
-		prodTitle="Scarf"
+		bgImage={blackScarf}
+		prodTitle="Black Scarf"
 		prodURL="https://www.google.com"
-		prodImages={[prodImg1]}
+		prodImages={[blackScarfBg]}
 	/>
 </Layout>

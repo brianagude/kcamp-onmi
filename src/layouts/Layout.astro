@@ -1,4 +1,5 @@
 ---
+// import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 ---
 
@@ -10,7 +11,7 @@ import Header from '../components/Header.astro';
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Onmi</title>
+		<title>SHOP ONMÍ</title>
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
@@ -21,6 +22,7 @@ import Header from '../components/Header.astro';
 	<body>
 		<Header/>
 		<slot />
+		<!-- <Footer/> -->
 	</body>
 </html>
 
@@ -63,9 +65,6 @@ import Header from '../components/Header.astro';
 		pointer-events: none;
 	}
 
-	/* While Lenis is actively animating a scroll/snap (lenis-scrolling on <html>),
-	   inset each product's container to signal motion; it returns full-bleed
-	   the instant the scroll comes to rest. */
 	html.lenis-scrolling .container {
 		inset: clamp(12px, 3vw, 40px);
 		border-radius: 20px;
@@ -82,12 +81,7 @@ import Header from '../components/Header.astro';
 	snap.addElements(Array.from(document.querySelectorAll<HTMLElement>('.panel')), {
 		align: ['start'],
 	});
-
-	// Lenis measures its scroll limit synchronously at construction, before its
-	// own class-toggling relaxes html/body height and before images/video
-	// elements finish settling layout — so the initial limit can read as 0
-	// until a later debounced resize corrects it. Force a resize once the
-	// page is fully loaded so scrollTo/snap work correctly from the start.
+	
 	window.addEventListener('load', () => lenis.resize());
 
 	function raf(time: number) {
