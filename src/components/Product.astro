@@ -69,13 +69,13 @@ const firstImage = prodImages?.[0];
     --title-display: none;
     --duration-display: none;
     --rendition-menu-button: none;
+    --media-object-fit: cover;
 
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     z-index: 5;
-    --media-object-fit: cover;
   }
 
   .bg-image {
@@ -104,7 +104,7 @@ const firstImage = prodImages?.[0];
 
     width: clamp(120px, 60%, 220px);
     height: auto;
-    aspect-ratio: 16/9;
+    aspect-ratio: 3/2;
 
     .overlay {
       position: absolute;
@@ -122,13 +122,6 @@ const firstImage = prodImages?.[0];
       object-fit: cover;
       width: 100%;
     }
-
-    @media (width >= 640px) { 
-      bottom: 40px;
-      right: 40px;
-      aspect-ratio: 3/2;
-    }
-    
     span {
       text-align: center;
       color: white;
@@ -146,28 +139,27 @@ const firstImage = prodImages?.[0];
 
     &:hover {
       border-radius: 20px;
-
       span {
         bottom: 12px;
       }
-
       .overlay {
         opacity: 70%;
       }
-
+    }
+    @media (width >= 640px) { 
+      bottom: 40px;
+      right: 40px;
     }
 
     /* Smartphones & Tablets */
     @media (pointer: coarse) and (hover: none) {
+      aspect-ratio: 16/9;
       span {
         bottom: 12px;
       }
-
       .overlay {
         opacity: 50%;
       }
-
     }
-    
   }
 </style>
