@@ -17,6 +17,22 @@ import logo from '../assets/logo.png';
         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#ffffff" viewBox="0 0 256 256"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"></path></svg>
       </a>
     </div>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <nav class="mobile-link-list">
+      <a href="https://store.shoponmi.co" target="_blank" rel="noopener noreferrer">SHOP</a>
+      <a href="https://store.shoponmi.co/tour" target="_blank" rel="noopener noreferrer">TOUR CAPSULE</a>
+      <a href="https://whoisthegiant.com/" target="_blank" rel="noopener noreferrer">LISTEN</a>
+      <a href="https://store.shoponmi.co/live" target="_blank" rel="noopener noreferrer">LIVE</a>
+    </nav>
+    <a class="mobile-social" href="https://www.instagram.com/alwaysonmi" target="_blank" rel="noopener noreferrer">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#ffffff" viewBox="0 0 256 256"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"></path></svg>
+    </a>
   </div>
 </header>
 
@@ -31,14 +47,92 @@ import logo from '../assets/logo.png';
   }
 
   .container {
+    position: relative;
+    z-index: 2;
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 0 16px;
     width: 100%;
 
-    @media (width >= 480px) { 
+    @media (width >= 480px) {
       padding: 0 40px;
+    }
+  }
+
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 28px;
+    height: 22px;
+    cursor: pointer;
+
+    span {
+      display: block;
+      height: 2px;
+      width: 100%;
+      background: white;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    @media (width >= 640px) {
+      display: none;
+    }
+  }
+
+  header.menu-open .menu-toggle {
+    span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    span:nth-child(2) {
+      opacity: 0;
+    }
+    span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+  }
+
+  .mobile-menu {
+    position: fixed;
+    z-index: 1;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    background: black;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-8px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+
+    @media (width >= 640px) {
+      display: none;
+    }
+  }
+
+  header.menu-open .mobile-menu {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .mobile-link-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+
+    a {
+      font-size: 28px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid transparent;
+      &:hover {
+        border-bottom: 1px solid white;
+      }
     }
   }
 
@@ -102,3 +196,41 @@ import logo from '../assets/logo.png';
     font-size: 16px;
   }
 </style>
+
+<script>
+  const header = document.querySelector('header');
+  const toggle = header?.querySelector<HTMLButtonElement>('.menu-toggle');
+  const menu = header?.querySelector('.mobile-menu');
+
+  if (header && toggle && menu) {
+    const closeMenu = () => {
+      header.classList.remove('menu-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open menu');
+      document.documentElement.classList.remove('lenis-stopped');
+    };
+
+    const openMenu = () => {
+      header.classList.add('menu-open');
+      toggle.setAttribute('aria-expanded', 'true');
+      toggle.setAttribute('aria-label', 'Close menu');
+      document.documentElement.classList.add('lenis-stopped');
+    };
+
+    toggle.addEventListener('click', () => {
+      header.classList.contains('menu-open') ? closeMenu() : openMenu();
+    });
+
+    menu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeMenu();
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 640) closeMenu();
+    });
+  }
+</script>
