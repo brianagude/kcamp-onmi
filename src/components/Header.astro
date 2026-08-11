@@ -5,15 +5,17 @@ import logo from '../assets/logo.png';
 <header>
   <div class="container">
     <div class="link-list">
-      <a href="httsps://store.shoponmi.com" target="_blank" rel="noopener noreferrer">SHOP</a>
+      <a href="https://store.shoponmi.co" target="_blank" rel="noopener noreferrer">SHOP</a>
       <a href="https://whoisthegiant.com/" target="_blank" rel="noopener noreferrer">LISTEN</a>
-      <a href="httsps://store.shoponmi.com/tour" target="_blank" rel="noopener noreferrer">LIVE</a>
+      <a href="https://store.shoponmi.co/live" target="_blank" rel="noopener noreferrer">LIVE</a>
     </div>
     <a href="/">
       <img src={logo.src} alt="Onmi logo" />
     </a>
-    <div class="link-list">
-      <a href="https://www.instagram.com/alwaysonmi" target="_blank" rel="noopener noreferrer">SOCIAL</a>
+    <div class="link-list right">
+      <a href="https://www.instagram.com/alwaysonmi" target="_blank" rel="noopener noreferrer">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#ffffff" viewBox="0 0 256 256"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"></path></svg>
+      </a>
     </div>
   </div>
 </header>
@@ -70,6 +72,10 @@ import logo from '../assets/logo.png';
       &:hover {
         border-bottom: 1px solid white;
       }
+    }
+
+    &.right {
+      justify-content: flex-end;
     }
   }
 

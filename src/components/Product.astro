@@ -27,7 +27,7 @@ const firstImage = prodImages?.[0];
     <a href={prodURL} class="product-card">
       <div class="overlay"/>
       {firstImage && (
-        <Image src={firstImage} alt={`${prodTitle} product image`} height={160} />
+        <Image src={firstImage} alt={`${prodTitle} product image`} width={400} height={267} />
       )}
       <span>Shop {prodTitle}</span>
     </a>
@@ -98,10 +98,9 @@ const firstImage = prodImages?.[0];
     flex-direction: column;
     gap: 8px;
     
-    border-radius: 10px;
     transition: all 0.2s ease;
 
-    width: clamp(120px, 60%, 220px);
+    width: clamp(120px, 60%, 200px);
     height: auto;
     aspect-ratio: 3/2;
 
@@ -120,6 +119,7 @@ const firstImage = prodImages?.[0];
     img {
       object-fit: cover;
       width: 100%;
+      height: 100%;
     }
     span {
       text-align: center;
@@ -137,7 +137,6 @@ const firstImage = prodImages?.[0];
     }
 
     &:hover {
-      border-radius: 20px;
       span {
         bottom: 12px;
       }
